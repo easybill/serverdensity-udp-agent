@@ -30,18 +30,19 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Install stable toolchain
-        uses: dtolnay/rust-toolchain@nightly
+        uses: dtolnay/rust-toolchain@master
         with:
+          toolchain: nightly
           components: rustfmt, clippy
 
       - name: Run rustfmt
-        uses: clechasseur/rs-fmt-check@v3
+        uses: clechasseur/rs-fmt-check@v3.0.1
 
       - name: Run clippy
-        uses: clechasseur/rs-clippy-check@v5
+        uses: clechasseur/rs-clippy-check@v5.0.2
 
   build:
     permissions: read-all
@@ -61,10 +62,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       - name: Setup Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@master
         with:
           toolchain: stable
           targets: ${{ matrix.platform.target }}
@@ -78,12 +79,12 @@ jobs:
         run: cargo set-version ${{ github.event.inputs.version }}
 
       - name: Initialize Rust caching
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@v2.9.3
         with:
           key: ${{ matrix.platform.target }}
 
       - name: Compile Binary
-        uses: clechasseur/rs-cargo@v4
+        uses: clechasseur/rs-cargo@v4.0.2
         with:
           command: build
           tool: cross
@@ -95,7 +96,7 @@ jobs:
           cp target/${{ matrix.platform.target }}/release/openmetrics_udpserver artifact/openmetrics_udpserver_${{ matrix.platform.osn }}_${{ matrix.platform.arch }}
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: openmetrics_udpserver_${{ matrix.platform.osn }}_${{ matrix.platform.arch }}
           path: artifact/openmetrics_udpserver_${{ matrix.platform.osn }}_${{ matrix.platform.arch }}
@@ -111,13 +112,13 @@ jobs:
 
     steps:
       - name: Download artifacts
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           path: binaries
 
       - name: Generate changelog
         id: changelog_generate
-        uses: mikepenz/release-changelog-builder-action@v6
+        uses: mikepenz/release-changelog-builder-action@v6.5.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
@@ -126,7 +127,7 @@ jobs:
           configurationJson: '{"max_tags_to_fetch":5,"commitMode":true}'
 
       - name: Create Release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@v3.0.5
         with:
           draft: false
           prerelease: false
