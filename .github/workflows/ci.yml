@@ -39,10 +39,10 @@ jobs:
           components: rustfmt, clippy
 
       - name: Run rustfmt
-        uses: clechasseur/rs-fmt-check@v3.0.1
+        uses: clechasseur/rs-fmt-check@v4.0.10
 
       - name: Run clippy
-        uses: clechasseur/rs-clippy-check@v5.0.2
+        uses: clechasseur/rs-clippy-check@v6.1.2
 
   build:
     permissions: read-all
@@ -84,7 +84,7 @@ jobs:
           key: ${{ matrix.platform.target }}
 
       - name: Compile Binary
-        uses: clechasseur/rs-cargo@v4.0.2
+        uses: clechasseur/rs-cargo@v5.1.2
         with:
           command: build
           tool: cross
