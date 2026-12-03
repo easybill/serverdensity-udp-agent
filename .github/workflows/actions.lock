@@ -7,9 +7,9 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/download-artifact@v8.0.2'
         - 'actions/upload-artifact@v7.0.2'
-        - 'clechasseur/rs-cargo@v4.0.2'
-        - 'clechasseur/rs-clippy-check@v5.0.2'
-        - 'clechasseur/rs-fmt-check@v3.0.1'
+        - 'clechasseur/rs-cargo@v5.1.2'
+        - 'clechasseur/rs-clippy-check@v6.1.2'
+        - 'clechasseur/rs-fmt-check@v4.0.10'
         - 'dtolnay/rust-toolchain@master'
         - 'mikepenz/release-changelog-builder-action@v6.5.0'
         - 'softprops/action-gh-release@v3.0.5'
@@ -33,19 +33,19 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'clechasseur/rs-cargo@v4.0.2':
-        ref: 'v4.0.2'
-        commit: 'sha1-2a8aa939121c79dd2b4305ed6bf83bc400ce1036'
+    'clechasseur/rs-cargo@v5.1.2':
+        ref: 'v5.1.2'
+        commit: 'sha1-95d06e9c9dfee0281fe6450f675ed7a40e551f3f'
         owner_id: 1435551
         repo_id: 658170802
-    'clechasseur/rs-clippy-check@v5.0.2':
-        ref: 'v5.0.2'
-        commit: 'sha1-286fd9545eb133adad54b4af34bcb642e266ddd1'
+    'clechasseur/rs-clippy-check@v6.1.2':
+        ref: 'v6.1.2'
+        commit: 'sha1-1f566b8b39778a3778838ac8350a1c1effd7b91c'
         owner_id: 1435551
         repo_id: 658170910
-    'clechasseur/rs-fmt-check@v3.0.1':
-        ref: 'v3.0.1'
-        commit: 'sha1-75c30e8e2958c645c6aad4b078f0ad3ce2997d9d'
+    'clechasseur/rs-fmt-check@v4.0.10':
+        ref: 'v4.0.10'
+        commit: 'sha1-c03236c3ba4db610a8778ae14bda897d201b40e1'
         owner_id: 1435551
         repo_id: 678662485
     'dtolnay/rust-toolchain@master':
