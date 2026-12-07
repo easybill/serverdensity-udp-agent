@@ -11,7 +11,7 @@ workflows:
         - 'clechasseur/rs-clippy-check@v6.1.2'
         - 'clechasseur/rs-fmt-check@v4.0.10'
         - 'dtolnay/rust-toolchain@master'
-        - 'mikepenz/release-changelog-builder-action@v6.5.0'
+        - 'mikepenz/release-changelog-builder-action@v6.6.0'
         - 'softprops/action-gh-release@v3.0.5'
         - 'swatinem/rust-cache@v2.9.3'
     '.github/workflows/verify-lockfile.yml':
@@ -58,9 +58,9 @@ dependencies:
         commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'
         owner_id: 9919
         repo_id: 1217640442
-    'mikepenz/release-changelog-builder-action@v6.5.0':
-        ref: 'v6.5.0'
-        commit: 'sha1-b0db9d18b53447ef9f940a46c8f31653c4d9f621'
+    'mikepenz/release-changelog-builder-action@v6.6.0':
+        ref: 'v6.6.0'
+        commit: 'sha1-fd5e5bd95bc816fdb5da704f80acfdb18895aca6'
         owner_id: 1476232
         repo_id: 304553152
     'softprops/action-gh-release@v3.0.5':
