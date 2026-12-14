@@ -39,10 +39,10 @@ jobs:
           components: rustfmt, clippy
 
       - name: Run rustfmt
-        uses: clechasseur/rs-fmt-check@v4.0.10
+        uses: clechasseur/rs-fmt-check@v4.0.11
 
       - name: Run clippy
-        uses: clechasseur/rs-clippy-check@v6.1.2
+        uses: clechasseur/rs-clippy-check@v6.1.3
 
   build:
     permissions: read-all
@@ -84,7 +84,7 @@ jobs:
           key: ${{ matrix.platform.target }}
 
       - name: Compile Binary
-        uses: clechasseur/rs-cargo@v5.1.2
+        uses: clechasseur/rs-cargo@v5.1.3
         with:
           command: build
           tool: cross
@@ -127,7 +127,7 @@ jobs:
           configurationJson: '{"max_tags_to_fetch":5,"commitMode":true}'
 
       - name: Create Release
-        uses: softprops/action-gh-release@v3.0.5
+        uses: softprops/action-gh-release@v3.0.6
         with:
           draft: false
           prerelease: false
